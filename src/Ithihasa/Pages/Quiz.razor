@@ -1,0 +1,189 @@
+@page "/quiz"
+@inject IDataService Data
+@inject BrowserStorage Storage
+
+<PageTitleBar Title="Quiz" Icon="❓" Subtitle="How well do you know the Itihasas?" />
+
+@if (error is not null)
+{
+    <div class="alert error">@error</div>
+}
+
+@switch (stage)
+{
+    case Stage.Pick:
+        <h2 class="section-title">Choose a topic</h2>
+        <div class="section-grid">
+            @foreach (var c in Categories)
+            {
+                <button class="section-card" @onclick="() => Start(c.Key)" disabled="@loading">
+                    <span class="section-icon">@c.Icon</span>
+                    <span class="section-name">@c.Name</span>
+                </button>
+            }
+        </div>
+        <h2 class="section-title">🏆 Leaderboard</h2>
+        @if (top is null) { <Loading /> }
+        else if (top.Count == 0) { <p class="muted">No scores yet. Be the first!</p> }
+        else
+        {
+            <table class="score-table">
+                <thead><tr><th>#</th><th>Name</th><th>Topic</th><th>Score</th></tr></thead>
+                <tbody>
+                    @for (var i = 0; i < top.Count; i++)
+                    {
+                        var s = top[i];
+                        <tr><td>@(i + 1)</td><td>@s.PlayerName</td><td>@CategoryName(s.Category)</td><td>@s.Score / @s.Total</td></tr>
+                    }
+                </tbody>
+            </table>
+        }
+        break;
+
+    case Stage.Play:
+        var q = questions![index];
+        <div class="quiz-card">
+            <div class="quiz-progress">
+                <span>Question @(index + 1) of @questions.Count</span>
+                <span>Score: @score</span>
+            </div>
+            <div class="progress-bar"><div style="width:@((index) * 100 / questions.Count)%"></div></div>
+            <h3 class="quiz-q">@q.Question</h3>
+            <div class="quiz-options">
+                @for (var i = 0; i < q.Options.Length; i++)
+                {
+                    var opt = i;
+                    <button class="quiz-opt @OptionClass(q, opt)" disabled="@(chosen is not null)" @onclick="() => Choose(q, opt)">@q.Options[opt]</button>
+                }
+            </div>
+            @if (chosen is not null)
+            {
+                <div class="quiz-feedback @(chosen == q.AnswerIndex ? "ok" : "bad")">
+                    @(chosen == q.AnswerIndex ? "✅ Correct!" : $"❌ The answer is {q.Options[q.AnswerIndex]}.")
+                    @if (!string.IsNullOrEmpty(q.Explanation)) { <div>@q.Explanation</div> }
+                </div>
+                <button class="btn" @onclick="Next">@(index + 1 < questions.Count ? "Next question ›" : "See result")</button>
+            }
+        </div>
+        break;
+
+    case Stage.Done:
+        <div class="quiz-card center">
+            <div class="result-emoji">@(score * 100 / questions!.Count >= 80 ? "🏆" : score * 100 / questions.Count >= 50 ? "🌟" : "📚")</div>
+            <h2>You scored @score out of @questions.Count</h2>
+            <p class="muted">@ResultMessage</p>
+            @if (!saved)
+            {
+                <div class="save-row">
+                    <input class="search" placeholder="Your name" @bind="playerName" maxlength="40" />
+                    <button class="btn" @onclick="SaveScore" disabled="@(string.IsNullOrWhiteSpace(playerName))">Save score</button>
+                </div>
+            }
+            else
+            {
+                <p>Score saved 🙏</p>
+            }
+            <div class="btn-row center">
+                <button class="btn" @onclick="() => Start(category)">Play again</button>
+                <button class="btn btn-outline" @onclick="BackToPick">Choose topic</button>
+            </div>
+        </div>
+        break;
+}
+
+@code {
+    private enum Stage { Pick, Play, Done }
+    private record Cat(string Key, string Name, string Icon);
+
+    private static readonly Cat[] Categories =
+    [
+        new("", "Everything", "🌏"),
+        new("ramayana", "Ramayana", "🏹"),
+        new("mahabharata", "Mahabharata", "⚔️"),
+        new("gita", "Bhagavad Gita", "📜"),
+        new("gods", "Gods & Goddesses", "🙏"),
+    ];
+
+    private const int QuestionsPerRound = 10;
+    private Stage stage = Stage.Pick;
+    private List<QuizQuestion>? questions;
+    private List<QuizScore>? top;
+    private string category = "";
+    private int index, score;
+    private int? chosen;
+    private bool loading, saved;
+    private string playerName = "";
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        playerName = await Storage.GetAsync<string>("ithihasa.player") ?? "";
+        await LoadTop();
+    }
+
+    private async Task LoadTop()
+    {
+        try { top = await Data.GetTopScoresAsync(); }
+        catch (Exception ex) { top = []; error = ex.Message; }
+    }
+
+    private static string CategoryName(string key) => Categories.FirstOrDefault(c => c.Key == key)?.Name ?? key;
+
+    private async Task Start(string cat)
+    {
+        loading = true;
+        error = null;
+        try
+        {
+            var all = await Data.GetQuizQuestionsAsync(string.IsNullOrEmpty(cat) ? null : cat);
+            if (all.Count == 0) { error = "No questions in this topic yet."; return; }
+            questions = all.OrderBy(_ => Random.Shared.Next()).Take(QuestionsPerRound).ToList();
+            category = cat;
+            index = score = 0;
+            chosen = null;
+            saved = false;
+            stage = Stage.Play;
+        }
+        catch (Exception ex) { error = ex.Message; }
+        finally { loading = false; }
+    }
+
+    private void Choose(QuizQuestion q, int opt)
+    {
+        chosen = opt;
+        if (opt == q.AnswerIndex) score++;
+    }
+
+    private string OptionClass(QuizQuestion q, int opt) => chosen is null ? "" :
+        opt == q.AnswerIndex ? "correct" : opt == chosen ? "wrong" : "dim";
+
+    private void Next()
+    {
+        chosen = null;
+        if (++index >= questions!.Count) stage = Stage.Done;
+    }
+
+    private string ResultMessage => (score * 100 / questions!.Count) switch
+    {
+        >= 80 => "Outstanding! You are a true scholar of the Itihasas.",
+        >= 50 => "Well done! Keep exploring the stories.",
+        _ => "Every master was once a beginner. Read a little more and try again!",
+    };
+
+    private async Task SaveScore()
+    {
+        try
+        {
+            await Storage.SetAsync("ithihasa.player", playerName.Trim());
+            await Data.SaveScoreAsync(new QuizScore { PlayerName = playerName.Trim(), Category = category, Score = score, Total = questions!.Count });
+            saved = true;
+        }
+        catch (Exception ex) { error = ex.Message; }
+    }
+
+    private async Task BackToPick()
+    {
+        stage = Stage.Pick;
+        await LoadTop();
+    }
+}

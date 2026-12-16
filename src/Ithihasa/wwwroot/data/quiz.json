@@ -1,0 +1,482 @@
+[
+ {
+  "category": "ramayana",
+  "question": "Who composed the Ramayana?",
+  "options": [
+   "Veda Vyasa",
+   "Valmiki",
+   "Tulsidas",
+   "Kalidasa"
+  ],
+  "answer_index": 1,
+  "explanation": "Maharishi Valmiki, honoured as the Adi Kavi (first poet), composed the Ramayana in Sanskrit."
+ },
+ {
+  "category": "ramayana",
+  "question": "How many years was Rama's exile?",
+  "options": [
+   "12",
+   "13",
+   "14",
+   "10"
+  ],
+  "answer_index": 2,
+  "explanation": "Kaikeyi's boon sent Rama into exile for fourteen years."
+ },
+ {
+  "category": "ramayana",
+  "question": "Whose bow did Rama break to win Sita's hand?",
+  "options": [
+   "Vishnu's",
+   "Indra's",
+   "Shiva's",
+   "Parashurama's"
+  ],
+  "answer_index": 2,
+  "explanation": "Rama lifted and broke Shiva's great bow (Pinaka) at King Janaka's court in Mithila."
+ },
+ {
+  "category": "ramayana",
+  "question": "Which demon disguised himself as a golden deer?",
+  "options": [
+   "Maricha",
+   "Subahu",
+   "Khara",
+   "Kumbhakarna"
+  ],
+  "answer_index": 0,
+  "explanation": "Ravana sent Maricha as a golden deer to lure Rama away from Sita."
+ },
+ {
+  "category": "ramayana",
+  "question": "Which bird tried to stop Ravana from abducting Sita?",
+  "options": [
+   "Garuda",
+   "Sampati",
+   "Jatayu",
+   "Aruna"
+  ],
+  "answer_index": 2,
+  "explanation": "The vulture king Jatayu fought Ravana and was fatally wounded."
+ },
+ {
+  "category": "ramayana",
+  "question": "What did Hanuman give Sita in the Ashoka grove as proof he was Rama's messenger?",
+  "options": [
+   "A lotus",
+   "Rama's ring",
+   "A letter",
+   "A bow"
+  ],
+  "answer_index": 1,
+  "explanation": "Hanuman gave Sita Rama's signet ring."
+ },
+ {
+  "category": "ramayana",
+  "question": "Which book of the Ramayana is called 'the beautiful book'?",
+  "options": [
+   "Bala Kanda",
+   "Sundara Kanda",
+   "Aranya Kanda",
+   "Uttara Kanda"
+  ],
+  "answer_index": 1,
+  "explanation": "Sundara Kanda tells of Hanuman's journey to Lanka."
+ },
+ {
+  "category": "ramayana",
+  "question": "Which brother of Ravana joined Rama?",
+  "options": [
+   "Kumbhakarna",
+   "Indrajit",
+   "Vibhishana",
+   "Khara"
+  ],
+  "answer_index": 2,
+  "explanation": "Vibhishana, who followed dharma, took refuge with Rama and was later crowned king of Lanka."
+ },
+ {
+  "category": "ramayana",
+  "question": "Which herb did Hanuman bring to revive Lakshmana?",
+  "options": [
+   "Tulsi",
+   "Sanjeevani",
+   "Soma",
+   "Ashwagandha"
+  ],
+  "answer_index": 1,
+  "explanation": "Unable to identify the Sanjeevani herb, Hanuman carried the whole mountain."
+ },
+ {
+  "category": "ramayana",
+  "question": "Who were Rama and Sita's twin sons?",
+  "options": [
+   "Lava and Kusha",
+   "Nakula and Sahadeva",
+   "Angada and Tara",
+   "Bharata and Shatrughna"
+  ],
+  "answer_index": 0,
+  "explanation": "Lava and Kusha were born in Valmiki's hermitage."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Who wrote down the Mahabharata as Vyasa dictated it?",
+  "options": [
+   "Narada",
+   "Ganesha",
+   "Saraswati",
+   "Brihaspati"
+  ],
+  "answer_index": 1,
+  "explanation": "Ganesha acted as the scribe, on the condition that Vyasa never pause."
+ },
+ {
+  "category": "mahabharata",
+  "question": "How many days did the Kurukshetra war last?",
+  "options": [
+   "7",
+   "14",
+   "18",
+   "21"
+  ],
+  "answer_index": 2,
+  "explanation": "The war lasted eighteen days."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Who was Arjuna's charioteer in the war?",
+  "options": [
+   "Shalya",
+   "Krishna",
+   "Sanjaya",
+   "Satyaki"
+  ],
+  "answer_index": 1,
+  "explanation": "Krishna, who vowed not to bear arms, served as Arjuna's charioteer."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Who was the mother of Karna?",
+  "options": [
+   "Gandhari",
+   "Madri",
+   "Kunti",
+   "Draupadi"
+  ],
+  "answer_index": 2,
+  "explanation": "Karna was Kunti's firstborn son, by the sun god Surya, before her marriage."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Who was the master of dice who defeated Yudhishthira?",
+  "options": [
+   "Duryodhana",
+   "Shakuni",
+   "Dushasana",
+   "Karna"
+  ],
+  "answer_index": 1,
+  "explanation": "Shakuni, Duryodhana's uncle, played on the Kauravas' behalf."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Which formation was Abhimanyu killed in?",
+  "options": [
+   "Krauncha Vyuha",
+   "Garuda Vyuha",
+   "Chakravyuha",
+   "Makara Vyuha"
+  ],
+  "answer_index": 2,
+  "explanation": "Abhimanyu knew how to enter the Chakravyuha but not how to exit it."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Who was the first commander of the Kaurava army?",
+  "options": [
+   "Drona",
+   "Karna",
+   "Bhishma",
+   "Shalya"
+  ],
+  "answer_index": 2,
+  "explanation": "Bhishma commanded for the first ten days."
+ },
+ {
+  "category": "mahabharata",
+  "question": "What did Ekalavya give Drona as his guru dakshina?",
+  "options": [
+   "His bow",
+   "His right thumb",
+   "His kingdom",
+   "A golden cow"
+  ],
+  "answer_index": 1,
+  "explanation": "Ekalavya cut off his right thumb without hesitation."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Under what name did Arjuna hide in King Virata's court?",
+  "options": [
+   "Vallabha",
+   "Kanka",
+   "Brihannala",
+   "Granthika"
+  ],
+  "answer_index": 2,
+  "explanation": "Arjuna disguised himself as Brihannala, a dance teacher."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Who narrated the war to the blind king Dhritarashtra?",
+  "options": [
+   "Vidura",
+   "Sanjaya",
+   "Vyasa",
+   "Kripa"
+  ],
+  "answer_index": 1,
+  "explanation": "Vyasa granted Sanjaya divine sight so he could see and describe the war."
+ },
+ {
+  "category": "mahabharata",
+  "question": "How many Kaurava brothers were there?",
+  "options": [
+   "50",
+   "100",
+   "101",
+   "108"
+  ],
+  "answer_index": 1,
+  "explanation": "Gandhari bore one hundred sons and one daughter, Duhshala."
+ },
+ {
+  "category": "mahabharata",
+  "question": "Bhishma would not fight which warrior, who stood in front of Arjuna on the tenth day?",
+  "options": [
+   "Shikhandi",
+   "Dhrishtadyumna",
+   "Satyaki",
+   "Virata"
+  ],
+  "answer_index": 0,
+  "explanation": "Bhishma would not raise his bow against Shikhandi, so Arjuna shot from behind Shikhandi."
+ },
+ {
+  "category": "gita",
+  "question": "How many chapters does the Bhagavad Gita have?",
+  "options": [
+   "12",
+   "16",
+   "18",
+   "24"
+  ],
+  "answer_index": 2,
+  "explanation": "The Gita has 18 chapters and 700 verses."
+ },
+ {
+  "category": "gita",
+  "question": "In which parva of the Mahabharata is the Bhagavad Gita found?",
+  "options": [
+   "Adi Parva",
+   "Bhishma Parva",
+   "Shanti Parva",
+   "Udyoga Parva"
+  ],
+  "answer_index": 1,
+  "explanation": "The Gita is chapters 23 to 40 of the Bhishma Parva."
+ },
+ {
+  "category": "gita",
+  "question": "Which chapter of the Gita reveals the Universal Form (Vishvarupa)?",
+  "options": [
+   "Chapter 2",
+   "Chapter 9",
+   "Chapter 11",
+   "Chapter 18"
+  ],
+  "answer_index": 2,
+  "explanation": "Chapter 11, Vishvarupa Darshana Yoga."
+ },
+ {
+  "category": "gita",
+  "question": "'Karmanye vadhikaraste' is from which verse?",
+  "options": [
+   "2.47",
+   "4.7",
+   "9.26",
+   "18.66"
+  ],
+  "answer_index": 0,
+  "explanation": "Verse 2.47: your right is to action alone, never to its fruits."
+ },
+ {
+  "category": "gita",
+  "question": "What are the three gunas?",
+  "options": [
+   "Dharma, artha, kama",
+   "Sattva, rajas, tamas",
+   "Brahma, Vishnu, Shiva",
+   "Karma, jnana, bhakti"
+  ],
+  "answer_index": 1,
+  "explanation": "Chapter 14 describes sattva, rajas and tamas."
+ },
+ {
+  "category": "gita",
+  "question": "Which chapter is called Bhakti Yoga?",
+  "options": [
+   "Chapter 6",
+   "Chapter 12",
+   "Chapter 15",
+   "Chapter 3"
+  ],
+  "answer_index": 1,
+  "explanation": "Chapter 12 is the Yoga of Devotion."
+ },
+ {
+  "category": "gita",
+  "question": "According to the Gita, what are the three gates to hell?",
+  "options": [
+   "Fear, doubt, sloth",
+   "Desire, anger, greed",
+   "Pride, envy, lust",
+   "Ignorance, delusion, sleep"
+  ],
+  "answer_index": 1,
+  "explanation": "Gita 16.21 names kama (desire), krodha (anger) and lobha (greed)."
+ },
+ {
+  "category": "gita",
+  "question": "Who is the first speaker in the Bhagavad Gita?",
+  "options": [
+   "Krishna",
+   "Arjuna",
+   "Dhritarashtra",
+   "Sanjaya"
+  ],
+  "answer_index": 2,
+  "explanation": "The Gita opens with Dhritarashtra asking Sanjaya what happened at Kurukshetra."
+ },
+ {
+  "category": "gods",
+  "question": "What is Ganesha's vehicle (vahana)?",
+  "options": [
+   "Peacock",
+   "Mouse",
+   "Bull",
+   "Swan"
+  ],
+  "answer_index": 1,
+  "explanation": "Ganesha rides Mushika, the mouse."
+ },
+ {
+  "category": "gods",
+  "question": "Who is the father of Hanuman?",
+  "options": [
+   "Indra",
+   "Surya",
+   "Vayu",
+   "Agni"
+  ],
+  "answer_index": 2,
+  "explanation": "Hanuman is the son of Vayu, the wind god, and Anjana."
+ },
+ {
+  "category": "gods",
+  "question": "Which goddess rides a swan and holds a veena?",
+  "options": [
+   "Lakshmi",
+   "Parvati",
+   "Saraswati",
+   "Durga"
+  ],
+  "answer_index": 2,
+  "explanation": "Saraswati, goddess of knowledge and music."
+ },
+ {
+  "category": "gods",
+  "question": "What is the name of Shiva's bull?",
+  "options": [
+   "Airavata",
+   "Nandi",
+   "Garuda",
+   "Uchchaihshravas"
+  ],
+  "answer_index": 1,
+  "explanation": "Nandi is Shiva's vahana and gatekeeper."
+ },
+ {
+  "category": "gods",
+  "question": "Which demon did Durga defeat?",
+  "options": [
+   "Ravana",
+   "Mahishasura",
+   "Hiranyakashipu",
+   "Kamsa"
+  ],
+  "answer_index": 1,
+  "explanation": "Durga slew the buffalo demon Mahishasura, celebrated at Navaratri."
+ },
+ {
+  "category": "gods",
+  "question": "Who is Arjuna's divine father?",
+  "options": [
+   "Surya",
+   "Indra",
+   "Vayu",
+   "Yama"
+  ],
+  "answer_index": 1,
+  "explanation": "Arjuna was born to Kunti by Indra, king of the devas."
+ },
+ {
+  "category": "gods",
+  "question": "Which avatara of Vishnu was half man, half lion?",
+  "options": [
+   "Varaha",
+   "Vamana",
+   "Narasimha",
+   "Kurma"
+  ],
+  "answer_index": 2,
+  "explanation": "Narasimha appeared from a pillar to protect Prahlada."
+ },
+ {
+  "category": "gods",
+  "question": "Lakshmi emerged from which event?",
+  "options": [
+   "Churning of the ocean of milk",
+   "Descent of the Ganga",
+   "Birth of Brahma",
+   "Burning of Lanka"
+  ],
+  "answer_index": 0,
+  "explanation": "Lakshmi rose from the Samudra Manthan, the churning of the ocean."
+ },
+ {
+  "category": "gods",
+  "question": "Which river goddess is the mother of Bhishma?",
+  "options": [
+   "Yamuna",
+   "Saraswati",
+   "Ganga",
+   "Godavari"
+  ],
+  "answer_index": 2,
+  "explanation": "Bhishma was the eighth son of Ganga and King Shantanu."
+ },
+ {
+  "category": "gods",
+  "question": "What is the name of Vishnu's discus?",
+  "options": [
+   "Pinaka",
+   "Sudarshana",
+   "Vajra",
+   "Trishula"
+  ],
+  "answer_index": 1,
+  "explanation": "The Sudarshana Chakra is Vishnu's spinning discus."
+ }
+]

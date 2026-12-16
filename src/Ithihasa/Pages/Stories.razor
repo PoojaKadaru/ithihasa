@@ -1,0 +1,41 @@
+@page "/stories"
+@inject ContentService ContentSvc
+
+<PageTitleBar Title="Audio Stories" Icon="🎧" Subtitle="Tap play to have the story read aloud" />
+
+@if (stories is null)
+{
+    <Loading />
+}
+else
+{
+    <div class="list-cards">
+        @foreach (var s in stories)
+        {
+            <div class="story-card @(openId == s.Id ? "open" : "")">
+                <div class="story-head" @onclick="() => openId = openId == s.Id ? null : s.Id">
+                    <span class="story-emoji">@s.Emoji</span>
+                    <span class="list-main">
+                        <strong>@s.Title</strong>
+                        <span class="muted small">@s.Source · about @Minutes(s) min</span>
+                    </span>
+                    <SpeakButton Text="@s.Text" Compact="true" />
+                </div>
+                @if (openId == s.Id)
+                {
+                    <p class="story-text">@s.Text</p>
+                }
+            </div>
+        }
+    </div>
+    <p class="muted small">Narration uses your device's built-in text-to-speech voice. Read the story by tapping its title.</p>
+}
+
+@code {
+    private List<Story>? stories;
+    private string? openId;
+
+    private static int Minutes(Story s) => Math.Max(1, (int)Math.Round(s.Text.Split(' ').Length / 150.0));
+
+    protected override async Task OnInitializedAsync() => stories = await ContentSvc.Stories();
+}

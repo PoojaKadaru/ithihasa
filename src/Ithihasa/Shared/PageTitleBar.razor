@@ -1,0 +1,17 @@
+<PageTitle>@Title · Ithihasa</PageTitle>
+<section class="page-hero">
+    <div class="hero-icon">@Icon</div>
+    <div>
+        <h1>@Title</h1>
+        @if (!string.IsNullOrEmpty(Subtitle))
+        {
+            <p class="hero-sub">@Subtitle</p>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public string? Subtitle { get; set; }
+}

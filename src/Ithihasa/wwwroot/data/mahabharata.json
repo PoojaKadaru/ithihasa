@@ -1,0 +1,43 @@
+{
+  "title": "Mahabharata",
+  "author": "Maharishi Veda Vyasa (written down by Lord Ganesha)",
+  "intro": "With about 100,000 verses, the Mahabharata is the longest epic poem in the world. It tells of the struggle between two branches of the Kuru dynasty, the five Pandava brothers and their hundred Kaurava cousins, for the throne of Hastinapura, culminating in the eighteen-day war at Kurukshetra. Within it lies the Bhagavad Gita, Krishna's teaching to Arjuna. The epic itself says: 'What is found here may be found elsewhere; what is not found here is found nowhere.'",
+  "section_label": "Parvas (books)",
+  "sections": [
+    {"name": "1. Adi Parva — The Beginning", "summary": "The origins of the Kuru dynasty: Shantanu and Ganga, Bhishma's terrible vow of celibacy, the births of the Pandavas and Kauravas, Drona's teaching, the plot of the lacquer house, and Arjuna winning Draupadi at her swayamvara.", "key_events": ["Bhishma's vow", "Birth of the Pandavas and Kauravas", "Ekalavya's thumb", "The house of lac (Lakshagriha)", "Draupadi's swayamvara"]},
+    {"name": "2. Sabha Parva — The Assembly Hall", "summary": "Yudhishthira builds the magnificent hall at Indraprastha and performs the Rajasuya. Jealous Duryodhana invites him to a game of dice rigged by Shakuni. Yudhishthira loses everything, even Draupadi, who is dragged into the court. Krishna protects her honour with an endless sari.", "key_events": ["The Rajasuya sacrifice", "The game of dice", "Draupadi's humiliation and Krishna's protection", "Exile of the Pandavas"]},
+    {"name": "3. Vana Parva — The Forest", "summary": "Twelve years of forest exile. Arjuna wins the Pashupatastra from Shiva, Bhima meets Hanuman, and Yudhishthira answers the Yaksha's questions to revive his brothers. Many tales are told, including Nala and Damayanti and Savitri and Satyavan.", "key_events": ["Arjuna and Shiva as the Kirata", "Bhima meets Hanuman", "The Yaksha Prashna", "Story of Savitri and Satyavan"]},
+    {"name": "4. Virata Parva — Virata's Court", "summary": "The thirteenth year must be spent in disguise. The Pandavas and Draupadi serve in King Virata's court; Bhima slays Kichaka, and Arjuna, disguised as the dance teacher Brihannala, single-handedly defeats the Kaurava army.", "key_events": ["The Pandavas in disguise", "Bhima slays Kichaka", "Arjuna as Brihannala defeats the Kauravas"]},
+    {"name": "5. Udyoga Parva — The Effort for Peace", "summary": "Both sides prepare for war while peace is sought. Arjuna chooses the unarmed Krishna over his army. Krishna goes as a peace envoy and asks for just five villages; Duryodhana refuses even a needlepoint of land. Krishna reveals to Karna his true birth.", "key_events": ["Arjuna chooses Krishna, Duryodhana his army", "Krishna's peace mission", "Krishna's cosmic form in the Kuru court", "Kunti and Karna"]},
+    {"name": "6. Bhishma Parva", "summary": "The war begins. Arjuna loses heart before his kinsmen, and Krishna teaches him the Bhagavad Gita. Bhishma leads the Kauravas for ten days until he falls on a bed of arrows.", "key_events": ["The Bhagavad Gita", "Ten days of Bhishma's command", "Bhishma falls on a bed of arrows"]},
+    {"name": "7. Drona Parva", "summary": "Drona commands. Young Abhimanyu breaks into the Chakravyuha and is killed. Arjuna slays Jayadratha. Ghatotkacha falls to Karna's Vasavi Shakti. Drona lays down his weapons on hearing 'Ashwatthama is dead' and is slain.", "key_events": ["Abhimanyu in the Chakravyuha", "Death of Jayadratha", "Death of Ghatotkacha", "Death of Drona"]},
+    {"name": "8. Karna Parva", "summary": "Karna leads the Kauravas. Bhima fulfils his vow against Dushasana. Karna's chariot wheel sinks in the earth and Arjuna kills him.", "key_events": ["Bhima's vow fulfilled", "The duel of Karna and Arjuna", "Death of Karna"]},
+    {"name": "9. Shalya Parva", "summary": "On the eighteenth day Shalya commands and is slain by Yudhishthira. Sahadeva kills Shakuni. Duryodhana hides in a lake, then fights Bhima with maces and falls with his thigh broken.", "key_events": ["Death of Shalya", "Death of Shakuni", "Mace duel of Bhima and Duryodhana"]},
+    {"name": "10. Sauptika Parva — The Sleeping Warriors", "summary": "Ashwatthama attacks the Pandava camp at night, killing Dhrishtadyumna and Draupadi's five sons. He unleashes the Brahmashira weapon and is cursed by Krishna to wander the earth.", "key_events": ["The night raid", "Ashwatthama's curse"]},
+    {"name": "11. Stri Parva — The Women", "summary": "The women of both sides mourn on the battlefield. Gandhari, grieving her hundred sons, curses Krishna that his own clan will perish.", "key_events": ["Lament of the women", "Gandhari's curse"]},
+    {"name": "12. Shanti Parva — Peace", "summary": "Yudhishthira, crowned but full of grief, learns from the dying Bhishma about kingship, dharma and liberation.", "key_events": ["Coronation of Yudhishthira", "Bhishma's teachings on Raja-dharma"]},
+    {"name": "13. Anushasana Parva — Instructions", "summary": "Bhishma's teaching continues, including the Vishnu Sahasranama. He leaves his body at the winter solstice (Uttarayana).", "key_events": ["The Vishnu Sahasranama", "Bhishma's passing"]},
+    {"name": "14. Ashvamedhika Parva", "summary": "Yudhishthira performs the horse sacrifice. Krishna revives Parikshit, Abhimanyu's stillborn son, and teaches Arjuna again in the Anugita.", "key_events": ["The Ashvamedha", "Birth of Parikshit", "The Anugita"]},
+    {"name": "15. Ashramavasika Parva — The Hermitage", "summary": "Dhritarashtra, Gandhari and Kunti retire to the forest and later die in a forest fire.", "key_events": ["The elders retire to the forest"]},
+    {"name": "16. Mausala Parva — The Clubs", "summary": "The Yadavas destroy each other in a drunken brawl. Krishna is struck by the hunter Jara's arrow and leaves the world. Dwarka sinks into the sea.", "key_events": ["Destruction of the Yadavas", "Krishna departs the world", "Dwarka submerged"]},
+    {"name": "17. Mahaprasthanika Parva — The Great Journey", "summary": "The Pandavas and Draupadi walk toward the Himalayas. One by one they fall, until only Yudhishthira and a faithful dog remain.", "key_events": ["The final journey", "Yudhishthira refuses to abandon the dog"]},
+    {"name": "18. Svargarohana Parva — Ascent to Heaven", "summary": "Yudhishthira's last test: he chooses to stay with his brothers even in hell. The illusion lifts and all are united in heaven.", "key_events": ["Yudhishthira's last test", "Reunion in heaven"]}
+  ],
+  "characters": [
+    {"name": "Krishna", "role": "Avatara of Vishnu, friend and guide of the Pandavas, Arjuna's charioteer"},
+    {"name": "Yudhishthira", "role": "Eldest Pandava, son of Dharma, known for truthfulness"},
+    {"name": "Bhima", "role": "Second Pandava, son of Vayu, of immense strength"},
+    {"name": "Arjuna", "role": "Third Pandava, son of Indra, the greatest archer"},
+    {"name": "Nakula and Sahadeva", "role": "Twin Pandavas, sons of the Ashvins, by Madri"},
+    {"name": "Draupadi", "role": "Wife of the five Pandavas, born from the sacrificial fire"},
+    {"name": "Kunti", "role": "Mother of Karna and the three elder Pandavas"},
+    {"name": "Bhishma", "role": "Grand-sire of the Kurus, bound by his vow"},
+    {"name": "Drona", "role": "Teacher of the princes in the arts of war"},
+    {"name": "Karna", "role": "Kunti's firstborn by Surya, generous friend of Duryodhana"},
+    {"name": "Duryodhana", "role": "Eldest Kaurava, who refuses to share the kingdom"},
+    {"name": "Shakuni", "role": "Duryodhana's scheming uncle, master of dice"},
+    {"name": "Dhritarashtra and Gandhari", "role": "The blind king and his blindfolded queen, parents of the Kauravas"},
+    {"name": "Vidura", "role": "Wise half-brother of Dhritarashtra and voice of dharma"},
+    {"name": "Abhimanyu", "role": "Arjuna's brave young son who dies in the Chakravyuha"}
+  ]
+}

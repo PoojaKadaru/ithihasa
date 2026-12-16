@@ -1,0 +1,28 @@
+@page "/lessons"
+@inject ContentService ContentSvc
+
+<PageTitleBar Title="Life Lessons" Icon="🌱" Subtitle="Timeless guidance from the epics" />
+
+@if (lessons is null)
+{
+    <Loading />
+}
+else
+{
+    <div class="lesson-grid">
+        @foreach (var l in lessons)
+        {
+            <div class="lesson-card">
+                <h3>@l.Title</h3>
+                <div class="muted small">@l.Source</div>
+                <p>@l.Story</p>
+                <div class="lesson-takeaway">💡 @l.Lesson</div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<LifeLesson>? lessons;
+    protected override async Task OnInitializedAsync() => lessons = await ContentSvc.Lessons();
+}

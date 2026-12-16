@@ -1,0 +1,48 @@
+@page "/kurukshetra"
+@inject ContentService ContentSvc
+
+<PageTitleBar Title="Kurukshetra" Icon="🚩" Subtitle="कुरुक्षेत्र · Dharmakshetra, the field of righteousness" />
+
+@if (k is null)
+{
+    <Loading />
+}
+else
+{
+    <p class="lead-text">@k.Intro</p>
+    <div class="fact-box">
+        <h3>At a glance</h3>
+        <ul class="dot-list">
+            @foreach (var f in k.Facts) { <li>@f</li> }
+        </ul>
+    </div>
+
+    <h2 class="section-title">The eighteen days</h2>
+    <div class="filter-row">
+        @foreach (var c in new[] { "All", "Bhishma", "Drona", "Karna", "Shalya" })
+        {
+            <button class="pill @(commander == c ? "active" : "")" @onclick="() => commander = c">@c</button>
+        }
+    </div>
+    <ol class="timeline">
+        @foreach (var d in k.Days.Where(d => commander == "All" || d.Commander == commander))
+        {
+            <li>
+                <div class="tl-day">Day @d.Day</div>
+                <div class="tl-body">
+                    <div class="tl-title">@d.Title</div>
+                    <div class="muted small">Kaurava commander: @d.Commander</div>
+                    <ul class="dot-list">
+                        @foreach (var e in d.Events) { <li>@e</li> }
+                    </ul>
+                </div>
+            </li>
+        }
+    </ol>
+}
+
+@code {
+    private KurukshetraContent? k;
+    private string commander = "All";
+    protected override async Task OnInitializedAsync() => k = await ContentSvc.Kurukshetra();
+}

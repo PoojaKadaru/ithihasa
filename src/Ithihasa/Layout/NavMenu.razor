@@ -1,0 +1,20 @@
+<div class="nav-header">
+    <span class="brand-mark big">🪔</span>
+    <div>
+        <div class="nav-title">Ithihasa</div>
+        <div class="nav-sub">इतिहास · thus it happened</div>
+    </div>
+</div>
+<nav class="nav-list" @onclick="() => OnNavigate.InvokeAsync()">
+    @foreach (var s in Sections.All)
+    {
+        <NavLink class="nav-item" href="@s.Href" Match="@(s.Href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)">
+            <span class="nav-icon">@s.Icon</span> @s.Title
+        </NavLink>
+    }
+    <NavLink class="nav-item" href="about"><span class="nav-icon">ℹ️</span> About &amp; install</NavLink>
+</nav>
+
+@code {
+    [Parameter] public EventCallback OnNavigate { get; set; }
+}

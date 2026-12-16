@@ -1,0 +1,30 @@
+{
+  "title": "Ramayana",
+  "author": "Maharishi Valmiki (the Adi Kavi, the first poet)",
+  "intro": "The Ramayana, 'the journey of Rama', is one of the two great Itihasas of India. In about 24,000 verses across seven books (kandas), Valmiki tells how Prince Rama of Ayodhya, the seventh avatara of Vishnu, accepts exile to keep his father's promise, loses his wife Sita to the demon king Ravana, and wins her back with the help of his brother Lakshmana, the devoted Hanuman and an army of vanaras. It is a story of dharma, duty, devotion and the triumph of good over evil, retold for over two thousand years in every Indian language, from Kamban's Tamil Ramavataram to Tulsidas's Hindi Ramcharitmanas.",
+  "section_label": "Kandas (books)",
+  "sections": [
+    {"name": "Bala Kanda — Book of Youth", "summary": "King Dasharatha of Ayodhya performs a sacred fire ritual and is blessed with four sons: Rama (from Kausalya), Bharata (from Kaikeyi), and the twins Lakshmana and Shatrughna (from Sumitra). The sage Vishwamitra takes young Rama and Lakshmana to protect his yajna from demons.", "key_events": ["Birth of the four princes", "Rama slays the demoness Tataka", "Rama frees Ahalya from her curse", "Rama breaks Shiva's bow at Mithila and marries Sita", "Rama humbles Parashurama"]},
+    {"name": "Ayodhya Kanda — Book of Ayodhya", "summary": "On the eve of Rama's coronation, Queen Kaikeyi, influenced by her maid Manthara, claims two boons from Dasharatha: Bharata to be crowned and Rama exiled for fourteen years. Rama accepts without anger. Sita and Lakshmana follow him. Dasharatha dies of grief, and Bharata refuses the throne, ruling only as Rama's regent with Rama's sandals on the throne.", "key_events": ["Kaikeyi's two boons", "Rama, Sita and Lakshmana leave for the forest", "Guha ferries them across the Ganga", "Death of Dasharatha", "Bharata places Rama's padukas (sandals) on the throne"]},
+    {"name": "Aranya Kanda — Book of the Forest", "summary": "The exiles live among sages in the Dandaka forest and at Panchavati. Ravana's sister Shurpanakha is spurned and wounded by Lakshmana. In revenge Ravana sends Maricha as a golden deer to lure Rama away, then carries Sita off to Lanka. The vulture Jatayu dies trying to stop him.", "key_events": ["Life at Panchavati", "Shurpanakha's nose is cut off", "The golden deer (Maricha)", "Ravana abducts Sita", "Jatayu's sacrifice", "Shabari's devotion and her berries"]},
+    {"name": "Kishkindha Kanda — Book of Kishkindha", "summary": "Searching for Sita, Rama meets Hanuman, who brings him to the exiled vanara prince Sugriva. Rama helps Sugriva defeat his brother Vali and regain the kingdom of Kishkindha. Vanara search parties go out in every direction, and the southern party learns that Sita is in Lanka.", "key_events": ["Rama meets Hanuman", "Friendship with Sugriva", "Vali is slain", "The great search for Sita", "Sampati reveals Sita is in Lanka"]},
+    {"name": "Sundara Kanda — The Beautiful Book", "summary": "Hanuman leaps across the ocean to Lanka, finds Sita in the Ashoka grove and gives her Rama's ring. He wrecks the grove, allows himself to be captured, warns Ravana, and when his tail is set on fire he burns Lanka. He returns with Sita's jewel (chudamani). This book is recited on its own as an act of devotion.", "key_events": ["Hanuman's leap across the ocean", "Meeting Sita in the Ashoka Vatika", "Hanuman in Ravana's court", "The burning of Lanka", "Return with Sita's chudamani"]},
+    {"name": "Yuddha Kanda — Book of War", "summary": "Ravana's righteous brother Vibhishana joins Rama. The vanaras build the Rama Setu bridge to Lanka. In the great war Kumbhakarna and Indrajit fall, Hanuman brings the Sanjeevani herb (the whole mountain) to revive Lakshmana, and Rama slays Ravana. Sita proves her purity through the fire, and they return to Ayodhya, where Rama is crowned.", "key_events": ["Vibhishana takes refuge with Rama", "Building the Rama Setu", "Hanuman brings the Sanjeevani mountain", "Fall of Kumbhakarna and Indrajit", "Rama slays Ravana", "Return to Ayodhya, celebrated as Diwali", "Coronation of Rama"]},
+    {"name": "Uttara Kanda — The Last Book", "summary": "Rama rules in the golden age of Rama Rajya. Because of gossip among the people, Sita is sent away and gives birth to the twins Lava and Kusha in Valmiki's hermitage. The twins sing the Ramayana in Rama's court. Sita returns to the earth, her mother, and Rama in time returns to his divine form as Vishnu.", "key_events": ["Rama Rajya", "Sita in Valmiki's ashram", "Birth of Lava and Kusha", "The twins sing the Ramayana", "Sita returns to Mother Earth"]}
+  ],
+  "characters": [
+    {"name": "Rama", "role": "Prince of Ayodhya, seventh avatara of Vishnu, the ideal man"},
+    {"name": "Sita", "role": "Rama's wife, daughter of King Janaka and of the Earth"},
+    {"name": "Lakshmana", "role": "Rama's devoted younger brother who never leaves his side"},
+    {"name": "Hanuman", "role": "Son of Vayu, Rama's greatest devotee and messenger"},
+    {"name": "Bharata", "role": "Rama's brother who rules as regent and refuses the throne"},
+    {"name": "Dasharatha", "role": "King of Ayodhya, Rama's father"},
+    {"name": "Kaikeyi", "role": "Dasharatha's queen, mother of Bharata, who asks for Rama's exile"},
+    {"name": "Ravana", "role": "Ten-headed king of Lanka, a great scholar undone by pride and desire"},
+    {"name": "Vibhishana", "role": "Ravana's brother who chooses dharma and joins Rama"},
+    {"name": "Kumbhakarna", "role": "Ravana's giant brother who sleeps six months at a time"},
+    {"name": "Sugriva", "role": "King of the vanaras of Kishkindha, Rama's ally"},
+    {"name": "Jatayu", "role": "Brave vulture king who gives his life trying to save Sita"},
+    {"name": "Valmiki", "role": "The sage-poet who composed the Ramayana and sheltered Sita"}
+  ]
+}

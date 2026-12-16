@@ -1,0 +1,55 @@
+@page "/gods"
+@inject IDataService Data
+
+<PageTitleBar Title="Gods & Goddesses" Icon="🙏" Subtitle="Tap a deity to read their story and add song lyrics" />
+
+<div class="filter-row">
+    <input class="search" placeholder="Search…" @bind="search" @bind:event="oninput" />
+    @foreach (var f in new[] { ("all", "All"), ("god", "Gods"), ("goddess", "Goddesses"), ("ramayana", "Ramayana"), ("mahabharata", "Mahabharata") })
+    {
+        <button class="pill @(filter == f.Item1 ? "active" : "")" @onclick="() => filter = f.Item1">@f.Item2</button>
+    }
+</div>
+
+@if (error is not null)
+{
+    <div class="alert error">@error</div>
+}
+else if (deities is null)
+{
+    <Loading />
+}
+else
+{
+    var shown = Filtered().ToList();
+    @if (shown.Count == 0)
+    {
+        <p class="muted">No deities match.</p>
+    }
+    <div class="deity-grid">
+        @foreach (var d in shown) { <DeityCard Deity="d" /> }
+    </div>
+}
+
+@code {
+    private List<Deity>? deities;
+    private string filter = "all";
+    private string search = "";
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { deities = await Data.GetDeitiesAsync(); }
+        catch (Exception ex) { error = ex.Message; }
+    }
+
+    private IEnumerable<Deity> Filtered() => deities!
+        .Where(d => filter switch
+        {
+            "god" or "goddess" => d.Type == filter,
+            "ramayana" or "mahabharata" => d.Epics.Contains(filter),
+            _ => true,
+        })
+        .Where(d => string.IsNullOrWhiteSpace(search) || d.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                    || (d.Sanskrit?.Contains(search) ?? false));
+}

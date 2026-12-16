@@ -1,0 +1,68 @@
+@inject IDataService Data
+
+@if (Content is null)
+{
+    <Loading />
+}
+else
+{
+    <p class="lead-text">@Content.Intro</p>
+    <p class="muted">Composed by <strong>@Content.Author</strong></p>
+
+    <h2 class="section-title">@Content.SectionLabel</h2>
+    <div class="accordion-list">
+        @for (var i = 0; i < Content.Sections.Count; i++)
+        {
+            var idx = i;
+            var s = Content.Sections[i];
+            <div class="acc @(open == idx ? "open" : "")">
+                <button class="acc-head" @onclick="() => open = open == idx ? -1 : idx">
+                    <span>@s.Name</span><span class="chev">▾</span>
+                </button>
+                @if (open == idx)
+                {
+                    <div class="acc-body">
+                        <p>@s.Summary</p>
+                        <h4>Key events</h4>
+                        <ul class="dot-list">
+                            @foreach (var e in s.KeyEvents) { <li>@e</li> }
+                        </ul>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <h2 class="section-title">Key characters</h2>
+    <div class="chip-grid">
+        @foreach (var c in Content.Characters)
+        {
+            <div class="char-card"><strong>@c.Name</strong><span>@c.Role</span></div>
+        }
+    </div>
+
+    <h2 class="section-title">Gods in the @Content.Title</h2>
+    @if (gods is null)
+    {
+        <Loading />
+    }
+    else
+    {
+        <div class="deity-grid">
+            @foreach (var d in gods) { <DeityCard Deity="d" /> }
+        </div>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired] public EpicContent? Content { get; set; }
+    [Parameter, EditorRequired] public string EpicKey { get; set; } = "";
+
+    private int open = 0;
+    private List<Deity>? gods;
+
+    protected override async Task OnInitializedAsync()
+    {
+        gods = (await Data.GetDeitiesAsync()).Where(d => d.Epics.Contains(EpicKey)).ToList();
+    }
+}

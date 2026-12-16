@@ -1,0 +1,32 @@
+{
+  "intro": "Kurukshetra, in present-day Haryana, is called Dharmakshetra, the field of righteousness. Here the Pandavas and Kauravas fought for eighteen days. Eighteen akshauhinis (great army divisions) took part: seven for the Pandavas and eleven for the Kauravas. Only a handful of warriors survived.",
+  "facts": [
+    "Pandava army: 7 akshauhinis, commanded by Dhrishtadyumna",
+    "Kaurava army: 11 akshauhinis, led in turn by Bhishma, Drona, Karna and Shalya",
+    "Each akshauhini had 21,870 chariots, 21,870 elephants, 65,610 horses and 109,350 foot soldiers",
+    "Rules of war were agreed beforehand: fighting only from sunrise to sunset, and no attacking the unarmed or those who surrender. They were broken as the war grew bitter",
+    "Sanjaya, given divine sight by Vyasa, narrated the whole war to the blind king Dhritarashtra",
+    "The Bhagavad Gita was spoken on the first day, before the fighting began",
+    "Survivors on the Pandava side: the five Pandavas, Krishna and Satyaki, among a few others. On the Kaurava side: Ashwatthama, Kripa and Kritavarma"
+  ],
+  "days": [
+    {"day":1,"commander":"Bhishma","title":"The Gita and the first clash","events":["Krishna teaches Arjuna the Bhagavad Gita between the two armies","Yudhishthira walks unarmed to seek the blessings of Bhishma, Drona, Kripa and Shalya","Virata's son Uttara is killed by Shalya, and his brother Shweta by Bhishma"]},
+    {"day":2,"commander":"Bhishma","title":"Arjuna meets Bhishma","events":["The Pandavas form the Krauncha (heron) formation","Arjuna and Bhishma fight fiercely","Bhima destroys the Kalinga forces"]},
+    {"day":3,"commander":"Bhishma","title":"Krishna takes up the wheel","events":["Bhishma arranges the Garuda formation; the Pandavas answer with the half-moon","Angered by Arjuna's mild fighting against Bhishma, Krishna leaps from the chariot with a wheel, nearly breaking his vow not to bear arms, until Arjuna stops him"]},
+    {"day":4,"commander":"Bhishma","title":"Bhima's fury","events":["Bhima kills several of Duryodhana's brothers","Ghatotkacha, Bhima's son, terrifies the Kaurava army"]},
+    {"day":5,"commander":"Bhishma","title":"Heavy losses","events":["Bhishma ravages the Pandava ranks","Bhurishravas kills the ten sons of Satyaki"]},
+    {"day":6,"commander":"Bhishma","title":"Makara against Krauncha","events":["The Pandavas form the Makara (sea-creature) formation and the Kauravas the Krauncha","Bhima and Dhrishtadyumna fight deep inside the Kaurava lines"]},
+    {"day":7,"commander":"Bhishma","title":"Virata's grief","events":["Drona kills Shankha, another son of King Virata","Fierce duels across the field"]},
+    {"day":8,"commander":"Bhishma","title":"Iravan falls","events":["Arjuna's son Iravan is killed by the rakshasa Alambusha","Bhima kills eight more sons of Dhritarashtra"]},
+    {"day":9,"commander":"Bhishma","title":"The secret of Bhishma","events":["Bhishma is unstoppable; Krishna again rushes at him","That night the Pandavas visit Bhishma, who tells them he will not fight Shikhandi"]},
+    {"day":10,"commander":"Bhishma","title":"The fall of Bhishma","events":["With Shikhandi before him, Arjuna pierces Bhishma with countless arrows","Bhishma falls onto a bed of arrows and chooses to wait for Uttarayana to die"]},
+    {"day":11,"commander":"Drona","title":"Drona takes command","events":["Karna enters the battle for the first time","Drona tries to capture Yudhishthira alive but Arjuna prevents it"]},
+    {"day":12,"commander":"Drona","title":"The Samshaptakas","events":["The Samshaptakas, warriors sworn to fight to the death, lure Arjuna away","Arjuna kills Bhagadatta and his elephant Supratika"]},
+    {"day":13,"commander":"Drona","title":"Abhimanyu and the Chakravyuha","events":["Drona forms the Chakravyuha (wheel formation)","Sixteen-year-old Abhimanyu breaks in, but Jayadratha blocks the Pandavas from following","Abhimanyu is surrounded and killed by several warriors at once","Arjuna vows to kill Jayadratha before sunset the next day or enter the fire himself"]},
+    {"day":14,"commander":"Drona","title":"Jayadratha and the night battle","events":["Krishna veils the sun so that Jayadratha comes out of hiding, and Arjuna beheads him","The battle continues into the night","Karna uses the Vasavi Shakti, saved for Arjuna, to kill Ghatotkacha"]},
+    {"day":15,"commander":"Drona","title":"Ashwatthama is dead","events":["Bhima kills an elephant named Ashwatthama, and Yudhishthira declares 'Ashwatthama is dead', adding 'the elephant' softly","Drona lays down his weapons and Dhrishtadyumna beheads him","Ashwatthama releases the Narayanastra; Krishna saves the army by telling everyone to drop their arms"]},
+    {"day":16,"commander":"Karna","title":"Karna's command","events":["Karna leads the Kauravas and spares Nakula, Sahadeva and Yudhishthira as he promised Kunti","Bhima kills Dushasana and fulfils his vow made at the dice game"]},
+    {"day":17,"commander":"Karna","title":"The fall of Karna","events":["Shalya is Karna's charioteer and taunts him","Karna's chariot wheel sinks into the earth and his knowledge of the Brahmastra fails him because of a curse","On Krishna's urging Arjuna kills Karna"]},
+    {"day":18,"commander":"Shalya","title":"The end of the war","events":["Yudhishthira kills Shalya and Sahadeva kills Shakuni","Duryodhana hides in a lake and is challenged to a mace duel","Bhima strikes Duryodhana's thigh and fatally wounds him","At night Ashwatthama attacks the sleeping camp and kills Draupadi's five sons and Dhrishtadyumna"]}
+  ]
+}

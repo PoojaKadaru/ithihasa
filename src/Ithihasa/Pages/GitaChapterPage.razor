@@ -1,0 +1,46 @@
+@page "/gita/{Number:int}"
+@inject ContentService ContentSvc
+
+@if (chapter is null)
+{
+    <Loading />
+}
+else
+{
+    <PageTitleBar Title="@($"Chapter {chapter.Number}: {chapter.Name}")" Icon="📜" Subtitle="@($"{chapter.SanskritName} · {chapter.Verses} verses")" />
+    <p class="lead-text">@chapter.Summary</p>
+
+    @if (chapter.KeyVerse is { } v)
+    {
+        <div class="verse-card">
+            <div class="verse-ref">Key verse @v.Reference</div>
+            <pre class="verse-sanskrit">@v.Sanskrit</pre>
+            <p class="verse-translation">@v.Translation</p>
+            <SpeakButton Text="@($"{v.Translation}")" />
+        </div>
+    }
+
+    <div class="pager">
+        @if (chapter.Number > 1)
+        {
+            <a class="btn btn-outline" href="gita/@(chapter.Number - 1)">‹ Chapter @(chapter.Number - 1)</a>
+        }
+        else { <span></span> }
+        <a class="btn btn-outline" href="gita">All chapters</a>
+        @if (chapter.Number < 18)
+        {
+            <a class="btn btn-outline" href="gita/@(chapter.Number + 1)">Chapter @(chapter.Number + 1) ›</a>
+        }
+        else { <span></span> }
+    </div>
+}
+
+@code {
+    [Parameter] public int Number { get; set; }
+    private GitaChapter? chapter;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        chapter = (await ContentSvc.Gita()).FirstOrDefault(c => c.Number == Number);
+    }
+}

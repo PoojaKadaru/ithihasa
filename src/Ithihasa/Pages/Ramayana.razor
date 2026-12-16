@@ -1,0 +1,10 @@
+@page "/ramayana"
+@inject ContentService ContentSvc
+
+<PageTitleBar Title="Ramayana" Icon="🏹" Subtitle="रामायण · The journey of Rama" />
+<EpicPage Content="content" EpicKey="ramayana" />
+
+@code {
+    private EpicContent? content;
+    protected override async Task OnInitializedAsync() => content = await ContentSvc.Ramayana();
+}

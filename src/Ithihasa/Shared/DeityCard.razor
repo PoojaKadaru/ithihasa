@@ -1,0 +1,12 @@
+<a class="deity-card" href="gods/@Deity.Slug" style="--accent:@(Deity.Color ?? "#c0392b")">
+    <div class="deity-emoji">@Deity.Emoji</div>
+    <div class="deity-name">@Deity.Name</div>
+    @if (!string.IsNullOrEmpty(Deity.Sanskrit))
+    {
+        <div class="deity-sanskrit">@Deity.Sanskrit</div>
+    }
+</a>
+
+@code {
+    [Parameter, EditorRequired] public Deity Deity { get; set; } = default!;
+}

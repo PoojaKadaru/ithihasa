@@ -1,0 +1,36 @@
+@page "/gita"
+@inject ContentService ContentSvc
+
+<PageTitleBar Title="Bhagavad Gita" Icon="📜" Subtitle="भगवद्गीता · The Song of God — 18 chapters, 700 verses" />
+
+<p class="lead-text">
+    On the first morning of the Kurukshetra war, Arjuna loses heart at the thought of fighting his own family.
+    Krishna, his charioteer, answers his doubts with a teaching on duty, the eternal Self, action without attachment,
+    knowledge, meditation and devotion. The Gita is found in the Bhishma Parva of the Mahabharata.
+</p>
+
+@if (chapters is null)
+{
+    <Loading />
+}
+else
+{
+    <div class="list-cards">
+        @foreach (var c in chapters)
+        {
+            <a class="list-card" href="gita/@c.Number">
+                <span class="num-badge">@c.Number</span>
+                <span class="list-main">
+                    <strong>@c.Name</strong>
+                    <span class="muted">@c.SanskritName · @c.Verses verses</span>
+                </span>
+                <span class="chev">›</span>
+            </a>
+        }
+    </div>
+}
+
+@code {
+    private List<GitaChapter>? chapters;
+    protected override async Task OnInitializedAsync() => chapters = await ContentSvc.Gita();
+}

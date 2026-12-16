@@ -1,0 +1,65 @@
+@page "/wisdom"
+@inject ContentService ContentSvc
+
+<PageTitleBar Title="Daily Wisdom" Icon="🌅" Subtitle="A new verse every day" />
+
+@if (all is null || current is null)
+{
+    <Loading />
+}
+else
+{
+    <div class="wisdom-card big">
+        <div class="wisdom-label">@(isToday ? "Today's wisdom" : "Wisdom")</div>
+        <blockquote>“@current.Text”</blockquote>
+        <div class="wisdom-source">— @current.Source</div>
+        <div class="btn-row">
+            <button class="btn" @onclick="Random">🔀 Another</button>
+            <SpeakButton Text="@($"{current.Text}. {current.Source}")" />
+            <button class="btn btn-outline" @onclick="Share">📤 Share</button>
+        </div>
+        @if (shareNote is not null) { <div class="muted small">@shareNote</div> }
+    </div>
+
+    <h2 class="section-title">All wisdom</h2>
+    <div class="list-cards">
+        @foreach (var w in all)
+        {
+            <div class="quote-row">
+                <div>“@w.Text”</div>
+                <div class="muted small">— @w.Source</div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+    private List<Wisdom>? all;
+    private Wisdom? current;
+    private bool isToday = true;
+    private string? shareNote;
+
+    protected override async Task OnInitializedAsync()
+    {
+        all = await ContentSvc.Wisdom();
+        current = await ContentSvc.WisdomOfTheDay();
+    }
+
+    private void Random()
+    {
+        if (all is null) return;
+        Wisdom next;
+        do { next = all[System.Random.Shared.Next(all.Count)]; } while (all.Count > 1 && next == current);
+        current = next;
+        isToday = false;
+        shareNote = null;
+    }
+
+    private async Task Share()
+    {
+        if (current is null) return;
+        var ok = await JS.InvokeAsync<bool>("ithihasa.share", "Ithihasa", $"“{current.Text}” — {current.Source}");
+        shareNote = ok ? null : "Copied to clipboard.";
+    }
+}

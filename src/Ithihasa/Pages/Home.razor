@@ -1,0 +1,36 @@
+@page "/"
+@inject ContentService Content
+
+<PageTitle>Ithihasa</PageTitle>
+
+<section class="home-hero">
+    <div class="om">ॐ</div>
+    <h1>Ithihasa</h1>
+    <p>इतिहास — “thus indeed it happened”. Explore the Ramayana, the Mahabharata, the Bhagavad Gita and the gods and goddesses of India.</p>
+</section>
+
+@if (wisdom is not null)
+{
+    <a class="wisdom-card" href="wisdom">
+        <div class="wisdom-label">🌅 Today's wisdom</div>
+        <blockquote>“@wisdom.Text”</blockquote>
+        <div class="wisdom-source">— @wisdom.Source</div>
+    </a>
+}
+
+<div class="section-grid">
+    @foreach (var s in Sections.All.Skip(1))
+    {
+        <a class="section-card" href="@s.Href">
+            <span class="section-icon">@s.Icon</span>
+            <span class="section-name">@s.Title</span>
+            <span class="section-blurb">@s.Blurb</span>
+        </a>
+    }
+</div>
+
+@code {
+    private Wisdom? wisdom;
+
+    protected override async Task OnInitializedAsync() => wisdom = await Content.WisdomOfTheDay();
+}

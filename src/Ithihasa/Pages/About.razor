@@ -1,0 +1,31 @@
+@page "/about"
+@inject IDataService Data
+
+<PageTitleBar Title="About Ithihasa" Icon="ℹ️" Subtitle="इतिहास — the epics of India, in your pocket" />
+
+<div class="fact-box">
+    <h3>Data</h3>
+    @if (Data.IsCloud)
+    {
+        <p>✅ Connected to <strong>Supabase</strong>. Gods, song lyrics, quiz questions and scores are shared across all your devices.</p>
+    }
+    else
+    {
+        <p>📱 <strong>Offline mode.</strong> Song lyrics and quiz scores are saved in this browser only. To sync across devices, add your Supabase URL and anon key to <code>wwwroot/appsettings.json</code> (see the README).</p>
+    }
+</div>
+
+<div class="fact-box">
+    <h3>Install on your phone</h3>
+    <ul class="dot-list">
+        <li><strong>Android (Chrome):</strong> open the site, tap the ⋮ menu, then <em>Install app</em> or <em>Add to Home screen</em>.</li>
+        <li><strong>iPhone (Safari):</strong> tap the Share button, then <em>Add to Home Screen</em>.</li>
+        <li><strong>Desktop (Chrome or Edge):</strong> click the install icon in the address bar.</li>
+    </ul>
+    <p class="muted small">Once installed, all the reading sections work offline.</p>
+</div>
+
+<div class="fact-box">
+    <h3>Sources</h3>
+    <p>Summaries are based on Valmiki's Ramayana, Vyasa's Mahabharata and the Bhagavad Gita. Translations are simplified for easy reading. Many details vary between regional retellings.</p>
+</div>

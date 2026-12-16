@@ -1,0 +1,10 @@
+@page "/mahabharata"
+@inject ContentService ContentSvc
+
+<PageTitleBar Title="Mahabharata" Icon="⚔️" Subtitle="महाभारत · The great tale of the Bharatas" />
+<EpicPage Content="content" EpicKey="mahabharata" />
+
+@code {
+    private EpicContent? content;
+    protected override async Task OnInitializedAsync() => content = await ContentSvc.Mahabharata();
+}

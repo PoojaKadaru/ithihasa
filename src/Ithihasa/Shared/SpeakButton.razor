@@ -1,0 +1,44 @@
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<button class="btn @(Compact ? "btn-round" : "btn-outline")" @onclick="Toggle" @onclick:stopPropagation="true"
+        aria-label="@(speaking ? "Stop" : "Listen")">
+    @if (speaking) { <span>⏹</span>@(Compact ? null : " Stop") }
+    else { <span>▶</span>@(Compact ? null : " Listen") }
+</button>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public bool Compact { get; set; }
+
+    private bool speaking;
+    private DotNetObjectReference<SpeakButton>? self;
+
+    private async Task Toggle()
+    {
+        if (speaking)
+        {
+            await JS.InvokeVoidAsync("ithihasa.stopSpeaking");
+            speaking = false;
+            return;
+        }
+        self ??= DotNetObjectReference.Create(this);
+        speaking = await JS.InvokeAsync<bool>("ithihasa.speak", Text, self);
+    }
+
+    [JSInvokable]
+    public void SpeechEnded()
+    {
+        speaking = false;
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (speaking)
+        {
+            try { await JS.InvokeVoidAsync("ithihasa.stopSpeaking"); } catch (JSDisconnectedException) { }
+        }
+        self?.Dispose();
+    }
+}

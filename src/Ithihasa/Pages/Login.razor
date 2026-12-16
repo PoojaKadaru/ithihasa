@@ -1,0 +1,56 @@
+@page "/login"
+@inject AuthService Auth
+@inject SupabaseOptions Supa
+@inject NavigationManager Nav
+
+<PageTitleBar Title="Sign in" Icon="🔐" Subtitle="Sign in to add, edit and delete song lyrics" />
+
+@if (!Supa.IsConfigured)
+{
+    <div class="fact-box">
+        <p>The app is running in <strong>offline mode</strong>, so no sign-in is needed: you can already edit lyrics, and they are saved on this device.</p>
+        <p>To share lyrics across devices, connect Supabase. See <a href="about">About</a>.</p>
+    </div>
+}
+else if (Auth.IsSignedIn)
+{
+    <p>You are signed in as <strong>@Auth.Email</strong>.</p>
+    <button class="btn" @onclick="() => Nav.NavigateTo(Back)">Continue</button>
+}
+else
+{
+    <form class="song-form narrow" @onsubmit="Submit">
+        <div class="filter-row">
+            <button type="button" class="pill @(signUp ? "" : "active")" @onclick="() => signUp = false">Sign in</button>
+            <button type="button" class="pill @(signUp ? "active" : "")" @onclick="() => signUp = true">Create account</button>
+        </div>
+        <label>Email <input type="email" @bind="email" autocomplete="email" required /></label>
+        <label>Password <input type="password" @bind="password" autocomplete="@(signUp ? "new-password" : "current-password")" required minlength="6" /></label>
+        @if (message is not null) { <div class="alert @(ok ? "info" : "error")">@message</div> }
+        <button class="btn" type="submit" disabled="@busy">@(busy ? "Please wait…" : signUp ? "Create account" : "Sign in")</button>
+    </form>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "returnUrl")] public string? ReturnUrl { get; set; }
+    private string Back => string.IsNullOrEmpty(ReturnUrl) || ReturnUrl.Contains("://") ? "gods" : ReturnUrl;
+
+    private string email = "", password = "";
+    private bool signUp, busy, ok;
+    private string? message;
+
+    private async Task Submit()
+    {
+        busy = true;
+        message = null;
+        try
+        {
+            var err = signUp ? await Auth.SignUpAsync(email, password) : await Auth.SignInAsync(email, password);
+            if (Auth.IsSignedIn) { Nav.NavigateTo(Back); return; }
+            ok = signUp && err is not null && err.StartsWith("Account created");
+            message = err;
+        }
+        catch (Exception ex) { ok = false; message = ex.Message; }
+        finally { busy = false; }
+    }
+}

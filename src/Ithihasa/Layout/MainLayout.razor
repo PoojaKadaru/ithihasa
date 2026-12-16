@@ -1,0 +1,68 @@
+@inherits LayoutComponentBase
+@inject IDataService Data
+@inject AuthService Auth
+@inject SupabaseOptions Supa
+@implements IDisposable
+
+<div class="app-shell @(menuOpen ? "menu-open" : "")">
+    <aside class="sidebar">
+        <NavMenu OnNavigate="CloseMenu" />
+    </aside>
+    <div class="scrim" @onclick="CloseMenu"></div>
+
+    <main>
+        <header class="topbar">
+            <button class="icon-btn menu-btn" aria-label="Open menu" @onclick="ToggleMenu">☰</button>
+            <a class="brand" href="">
+                <span class="brand-mark">🪔</span> Ithihasa
+            </a>
+            <span class="spacer"></span>
+            @if (Supa.IsConfigured)
+            {
+                @if (Auth.IsSignedIn)
+                {
+                    <span class="user-chip" title="@Auth.Email">🙏 @ShortEmail</span>
+                    <button class="btn-link" @onclick="Auth.SignOutAsync">Sign out</button>
+                }
+                else
+                {
+                    <a class="btn-link" href="login">Sign in</a>
+                }
+            }
+            else
+            {
+                <a class="mode-chip" href="about" title="Data is stored on this device. Connect Supabase to sync.">Offline mode</a>
+            }
+        </header>
+
+        <article class="content">
+            @Body
+        </article>
+    </main>
+
+    <nav class="bottom-nav">
+        <NavLink href="" Match="NavLinkMatch.All"><span>🏠</span>Home</NavLink>
+        <NavLink href="gods"><span>🙏</span>Gods</NavLink>
+        <NavLink href="gita"><span>📜</span>Gita</NavLink>
+        <NavLink href="quiz"><span>❓</span>Quiz</NavLink>
+        <a href="javascript:void(0)" @onclick="ToggleMenu"><span>☰</span>More</a>
+    </nav>
+</div>
+
+@code {
+    private bool menuOpen;
+
+    private string ShortEmail => Auth.Email is { } e ? e.Split('@')[0] : "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        Auth.Changed += OnAuthChanged;
+        await Auth.InitializeAsync();
+    }
+
+    private void OnAuthChanged() => InvokeAsync(StateHasChanged);
+    private void ToggleMenu() => menuOpen = !menuOpen;
+    private void CloseMenu() => menuOpen = false;
+
+    public void Dispose() => Auth.Changed -= OnAuthChanged;
+}
